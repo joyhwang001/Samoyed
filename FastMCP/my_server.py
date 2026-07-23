@@ -1,6 +1,7 @@
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Heading, Text, Badge, Row
 from fastmcp import FastMCP
+from fastmcp.tools import tool
 
 mcp = FastMCP("My MCP Server", instructions="calculate")
 
@@ -15,10 +16,22 @@ def greet(name: str) -> PrefabApp:
 
     return PrefabApp(view=view)
 
-@mcp.tool
+@mcp.tool(name="multiply")
 def multiply(a: float, b: float) -> float:
     """Multiply two numbers."""
     return a * b
+
+@mcp.tool(name="divide")
+def divide(a: float, b: float) -> float:
+    return a / b
+
+@mcp.tool(name="add")
+def add(a: float, b: float) -> float:
+    return a + b
+
+@mcp.tool(name="subtract")
+def subtract(a: float, b: float) -> float:
+    return a - b
 
 @mcp.resource("data://config")
 def get_config() -> dict:
@@ -30,4 +43,5 @@ def analyze_data(data_points: list[float]) -> str:
     return f"Analyzing the following data points: {formatted_data}"
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", port=8000)
+    #mcp.run(transport="streamable-http", port=8000)
+    mcp.run()
