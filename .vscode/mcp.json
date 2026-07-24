@@ -1,0 +1,12 @@
+{
+	"servers": {
+		"sparrow-mcp-server": {
+			"type": "stdio",
+			"command": "C:\\Users\\IGLOO\\Desktop\\Samoyed\\FastMCP\\.venv\\Scripts\\python.exe",
+			"args": [
+				"C:\\Users\\IGLOO\\Desktop\\Samoyed\\FastMCP\\sparrow_mcp.py"
+			]
+		}
+	},
+	"inputs": []
+}

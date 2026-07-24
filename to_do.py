@@ -1,8 +1,25 @@
-from fastapi import FastAPI, HTTPException
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Depends
 #from fastapi.encoders import jsonable_encoder
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 
 app = FastAPI()
+
+async def common_parameters(q: str | None = None, skip: int = 0, limit: int = 100):
+    return {"q": q, "skip": skip, "limit": limit}
+
+CommonsDependency = Annotated[dict, Depends(common_parameters)]
+
+@app.get("/items/")
+async def read_items(commons: CommonsDependency):
+    return commons
+
+@app.get("/users/")
+async def read_users(commons: CommonsDependency):
+    return commons
+
+
 
 to_do_list = {}
 
@@ -54,4 +71,5 @@ async def delete_to_do(item_name: str):
         del to_do_list[item_name]
         return {"message": f"'{item_name}' removed from the schedule."}
     except KeyError:
-        raise HTTPException(status_code=404, detail="To do item not found")        
+        raise HTTPException(status_code=404, detail="To do item not found")
+
