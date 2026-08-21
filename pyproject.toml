@@ -11,3 +11,8 @@ dependencies = [
     "ngrok>=1.7.0",
     "prefab-ui>=0.20.2",
 ]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"

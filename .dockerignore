@@ -1,0 +1,7 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+**/.to_do_api_key
+**/.to_do_public_url
+**/to_do.sqlite3

@@ -1,0 +1,6 @@
+To-Do Lists/to_do.sqlite3
+To-Do Lists/.to_do_api_key
+To-Do Lists/.to_do_public_url
+Cloudflare To-Do/.cloudflare_to_do_api_key
+__pycache__/
+*.py[cod]

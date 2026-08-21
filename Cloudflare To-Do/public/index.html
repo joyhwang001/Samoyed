@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>My little schedule</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="notebook" aria-live="polite">
+    <section id="lock-screen" class="lock-screen" hidden>
+      <div class="lock-card">
+        <span class="doodle" aria-hidden="true">✿</span>
+        <p class="eyebrow">PRIVATE NOTEBOOK</p>
+        <h1>Open your schedule</h1>
+        <p class="muted">Enter the key from <code>.to_do_api_key</code>. This phone will remember it.</p>
+        <form id="unlock-form">
+          <label for="api-key">API key</label>
+          <input id="api-key" type="password" autocomplete="current-password" required>
+          <button class="ink-button wide" type="submit">Open notebook</button>
+          <p id="unlock-error" class="form-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="planner" hidden>
+      <header class="page-header">
+        <div>
+          <p id="month-label" class="eyebrow"></p>
+          <h1 id="day-heading"></h1>
+        </div>
+        <button id="lock-button" class="icon-button" type="button" aria-label="Forget API key and lock">⌁</button>
+      </header>
+
+      <div class="week-navigation">
+        <button id="previous-week" class="week-arrow" type="button" aria-label="Previous week">‹</button>
+        <nav id="week-strip" class="week-strip" aria-label="Choose a date"></nav>
+        <button id="next-week" class="week-arrow" type="button" aria-label="Next week">›</button>
+      </div>
+
+      <section class="daily-note">
+        <div class="section-heading">
+          <div>
+            <p class="handwritten-note">things to do</p>
+            <h2 id="schedule-title">Today</h2>
+          </div>
+          <button id="add-button" class="add-button" type="button" aria-label="Add a to-do">＋</button>
+        </div>
+
+        <div id="task-list" class="task-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span aria-hidden="true">☁</span>
+          <p>Nothing written here yet.</p>
+          <button id="empty-add-button" class="text-button" type="button">add a little plan</button>
+        </div>
+      </section>
+
+      <section class="mood-note" aria-labelledby="mood-heading">
+        <p id="mood-heading" class="handwritten-note">How was your day?</p>
+        <div id="mood-picker" class="mood-picker">
+          <button type="button" data-mood="rough" aria-label="Rough day">◡︵◡</button>
+          <button type="button" data-mood="okay" aria-label="Okay day">•ᴗ•</button>
+          <button type="button" data-mood="great" aria-label="Great day">˶ᵔ ᵕ ᵔ˶</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" class="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">NEW ENTRY</p>
+          <h2>Write it down</h2>
+        </div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+
+      <label for="title">What are you doing?</label>
+      <input id="title" name="title" type="text" maxlength="120" placeholder="Meet up with dad" required>
+
+      <div class="time-grid">
+        <div>
+          <label for="starting-time">Starts</label>
+          <input id="starting-time" name="starting_time" type="datetime-local" required>
+        </div>
+        <div>
+          <label for="ending-time">Ends</label>
+          <input id="ending-time" name="ending_time" type="datetime-local" required>
+        </div>
+      </div>
+
+      <label for="description">A small note <span>(optional)</span></label>
+      <textarea id="description" name="description" rows="3" placeholder="Anything worth remembering?"></textarea>
+
+      <p id="task-error" class="form-error" role="alert"></p>
+      <button class="ink-button wide" type="submit">Add to my day</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,11 +1,12 @@
 {
+    "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
     "python-envs.defaultEnvManager": "ms-python.python:venv",
     "python-envs.defaultPackageManager": "ms-python.python:pip",
     "mcp": {
         "servers": {
             "sparrow": {
-                "command": "C:\\Users\\IGLOO\\Desktop\\Samoyed\\FastMCP\\.venv\\Scripts\\python.exe",
-                "args": ["C:\\Users\\IGLOO\\Desktop\\Samoyed\\FastMCP\\sparrow_mcp.py"]
+                "command": "C:\\Users\\IGLOO\\Desktop\\Samoyed\\Everything Else\\FastMCP\\.venv\\Scripts\\python.exe",
+                "args": ["C:\\Users\\IGLOO\\Desktop\\Samoyed\\Everything Else\\FastMCP\\sparrow_mcp.py"]
             }
         }
     }
